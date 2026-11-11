@@ -1,0 +1,30 @@
+# Hasil build (PyInstaller / Inno Setup) — bukan sumber, jangan di-commit
+build/
+dist/
+dist-fallback/
+*.pkg
+*.exe
+*.msi
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Rahasia & konfigurasi lokal
+.env
+.env.*
+*.local
+
+# Editor & OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
