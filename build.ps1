@@ -19,5 +19,5 @@ $VenvPython = Join-Path $Project ".venv-build\Scripts\python.exe"
 & $VenvPython -m pip install -r requirements-build.txt
 & $VenvPython -m PyInstaller --noconfirm --clean "SKP-Otomatis.spec"
 & $VenvPython -m PyInstaller --noconfirm --clean --distpath (Join-Path $Project "dist\installer") --workpath (Join-Path $Project "build\setup") "setup.spec"
-Write-Host "Build selesai: dist\SKP-Otomatis.exe"
-Write-Host "Installer: dist\installer\SKP-Otomatis-Setup.exe"
+Write-Host "Build selesai: dist\Auto.exe"
+Write-Host "Installer: dist\installer\Auto-Setup.exe"

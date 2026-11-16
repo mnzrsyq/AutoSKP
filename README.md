@@ -1,4 +1,4 @@
-# SKP Otomatis
+# Auto
 
 Aplikasi desktop Windows berbasis Python untuk mengisi form aktivitas harian E-Kinerja/SKP secara otomatis dari data Excel.
 
@@ -24,7 +24,7 @@ python skp_otomatis.py --cek
 
 ## Build
 
-- `.\build.ps1` menghasilkan `dist\SKP-Otomatis.exe`.
-- `.\build_installer.bat` menghasilkan `dist\installer\SKP-Otomatis-Setup.exe`.
+- `.\build.ps1` menghasilkan `dist\Auto.exe`.
+- `.\build_installer.bat` menghasilkan `dist\installer\Auto-Setup.exe`.
 
 Build membutuhkan Python 3.11+ dan Inno Setup 6.

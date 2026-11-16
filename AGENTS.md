@@ -26,8 +26,8 @@ Aplikasi desktop Windows berbasis Python untuk mengisi form aktivitas harian E-K
 | `python skp_otomatis.py --cek` | memeriksa isi Excel dan menampilkan ringkasan; browser tidak dibuka, tidak menyimpan |
 | `python skp_otomatis.py --help` | daftar semua opsi CLI |
 | `python skp_otomatis.py --daftar-sheet` | menampilkan daftar sheet di file Excel |
-| `.\build.ps1` | build: PyInstaller one-file menjadi `dist\SKP-Otomatis.exe` |
-| `.\build_installer.bat` | build exe + installer Inno Setup menjadi `dist\installer\SKP-Otomatis-Setup.exe` |
+| `.\build.ps1` | build: PyInstaller one-file menjadi `dist\Auto.exe` |
+| `.\build_installer.bat` | build exe + installer Inno Setup menjadi `dist\installer\Auto-Setup.exe` |
 | belum ada | test otomatis — repo ini tidak punya test suite |
 | belum ada | lint — repo ini tidak punya linter |
 

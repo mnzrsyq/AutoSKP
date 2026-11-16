@@ -1,4 +1,4 @@
-# SKP Otomatis Design Direction
+# Auto Design Direction
 
 ## Design Read
 
@@ -6,7 +6,7 @@ Reading this as a Windows desktop operations tool for Indonesian public-sector s
 
 ## Product and Audience
 
-SKP Otomatis helps staff prepare, inspect, and submit daily activity rows to E-Kinerja. People use it while doing administrative work, so clarity and confidence matter more than spectacle.
+Auto helps staff prepare, inspect, and submit daily activity rows to E-Kinerja. People use it while doing administrative work, so clarity and confidence matter more than spectacle.
 
 ## Visual Direction
 

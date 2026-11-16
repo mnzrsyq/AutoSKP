@@ -1,8 +1,8 @@
 @echo off
 cd /d "%~dp0"
-title Build SKP Otomatis
+title Build Auto
 echo ========================================
-echo   Build SKP Otomatis + Installer
+echo   Build Auto + Installer
 echo ========================================
 echo.
 
@@ -31,7 +31,7 @@ echo [2] Membuat installer Inno Setup...
 if errorlevel 1 goto gagal
 
 echo.
-echo Selesai: dist\installer\SKP-Otomatis-Setup.exe
+echo Selesai: dist\installer\Auto-Setup.exe
 pause
 exit /b 0
 

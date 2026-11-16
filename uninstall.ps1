@@ -6,10 +6,10 @@ if (-not $isAdmin) {
 }
 Add-Type -AssemblyName System.Windows.Forms
 $uninstallKey = Get-ItemProperty -LiteralPath 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SKP-Otomatis' -ErrorAction SilentlyContinue
-$installDir = if ($uninstallKey.InstallLocation) { $uninstallKey.InstallLocation } else { Join-Path $env:ProgramFiles 'SKP Otomatis' }
-$startMenu = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\SKP Otomatis'
+$installDir = if ($uninstallKey.InstallLocation) { $uninstallKey.InstallLocation } else { Join-Path $env:ProgramFiles 'Auto' }
+$startMenu = Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\Auto'
 Remove-Item -LiteralPath $startMenu -Recurse -Force -ErrorAction SilentlyContinue
-Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'SKP Otomatis.lnk') -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('CommonDesktopDirectory')) 'Auto.lnk') -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SKP-Otomatis' -Recurse -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath $installDir -Recurse -Force -ErrorAction SilentlyContinue
-[System.Windows.Forms.MessageBox]::Show('SKP Otomatis berhasil dihapus.', 'SKP Otomatis', 'OK', 'Information') | Out-Null
+[System.Windows.Forms.MessageBox]::Show('Auto berhasil dihapus.', 'Auto', 'OK', 'Information') | Out-Null

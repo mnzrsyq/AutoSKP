@@ -1,4 +1,4 @@
-"""SKP Otomatis desktop app for E-Kinerja daily activity forms."""
+"""Auto desktop app for daily activity forms."""
 import argparse
 import datetime
 import glob
@@ -34,7 +34,7 @@ def buat_parser():
         add_help=False,
         formatter_class=argparse.RawDescriptionHelpFormatter,
         description=(
-            "SKP Otomatis - mengisi Kegiatan Harian E-Kinerja dari Excel atau Google Sheets.\n"
+            "Auto - mengisi Kegiatan Harian dari Excel atau Google Sheets.\n"
             "Tanpa opsi apa pun = buka antarmuka desktop."
         ),
         epilog=(
@@ -91,7 +91,7 @@ def buat_parser():
     p.add_argument("--rows", metavar="NOMOR", help=argparse.SUPPRESS)
     p.add_argument("--hari-ini", metavar="YYYY-MM-DD", help=argparse.SUPPRESS)  # untuk pengujian
     p.add_argument(
-        "--version", action="version", version=f"skp_otomatis {VERSI}",
+        "--version", action="version", version=f"Auto {VERSI}",
         help="tampilkan versi script, lalu keluar",
     )
     p._optionals.title = "opsi"
@@ -328,7 +328,7 @@ def jalankan_gui():
     from tkinter import filedialog, messagebox, ttk
 
     root = tk.Tk()
-    root.title("SKP Otomatis")
+    root.title("Auto")
     root.geometry("800x740")
     root.minsize(680, 600)
     root.configure(bg="#f3f6fb")
@@ -359,8 +359,8 @@ def jalankan_gui():
     outer.pack(fill="both", expand=True)
     header = tk.Frame(outer, bg="#142b4a", padx=22, pady=18)
     header.pack(fill="x", pady=(0, 16))
-    ttk.Label(header, text="SKP Otomatis", style="Title.TLabel").pack(anchor="w")
-    ttk.Label(header, text="Siapkan kegiatan harian E-Kinerja dengan mudah", style="Sub.TLabel").pack(anchor="w", pady=(3, 0))
+    ttk.Label(header, text="Auto", style="Title.TLabel").pack(anchor="w")
+    ttk.Label(header, text="Siapkan kegiatan harian dengan mudah", style="Sub.TLabel").pack(anchor="w", pady=(3, 0))
 
     card = ttk.Frame(outer, style="Card.TFrame", padding=18)
     card.pack(fill="x")
@@ -392,7 +392,7 @@ def jalankan_gui():
     options.pack(fill="x", pady=14)
     ttk.Label(options, text="2. Pilih tindakan", style="Card.TLabel", font=("Segoe UI", 12, "bold")).grid(row=0, column=0, columnspan=2, sticky="w", pady=(0, 10))
     mode_var = tk.StringVar(value=config.get("mode", "cek"))
-    modes = [("Cek data", "cek"), ("Uji isi form, tidak menyimpan", "uji"), ("Simpan ke E-Kinerja", "simpan")]
+    modes = [("Cek data", "cek"), ("Uji isi form, tidak menyimpan", "uji"), ("Simpan ke Auto", "simpan")]
     for i, (label, val) in enumerate(modes):
         ttk.Radiobutton(options, text=label, variable=mode_var, value=val).grid(row=1, column=i, sticky="w", padx=(0, 14))
     ttk.Label(options, text="Batas baris saat simpan (kosong = semua)", style="Card.TLabel").grid(row=2, column=0, sticky="w", pady=(14, 0))
@@ -448,7 +448,7 @@ def jalankan_gui():
                 messagebox.showinfo("Belum ada progres", "Belum ada progres bulanan untuk dikelola.", parent=dialog)
                 return
             if reset:
-                if not messagebox.askyesno("Reset progres bulan ini?", f"Progres {name} akan dikosongkan. Data yang sudah ada di E-Kinerja tidak dihapus. Barisnya bisa diproses ulang.", parent=dialog):
+                if not messagebox.askyesno("Reset progres bulan ini?", f"Progres {name} akan dikosongkan. Data yang sudah ada di Auto tidak dihapus. Barisnya bisa diproses ulang.", parent=dialog):
                     return
                 rows = []
             else:
@@ -806,7 +806,7 @@ def main():
                 import time
                 time.sleep(1)
         else:
-            raise SystemExit("The browser did not respond to remote debugging. Close the AutoSKP browser and try again.")
+            raise SystemExit("The browser did not respond to remote debugging. Close the Auto browser and try again.")
 
     from playwright.sync_api import sync_playwright
 
@@ -852,7 +852,7 @@ def main():
                 except Exception:
                     pass
                 print("Check the browser for an error or validation message, then close the dialog.")
-                print("Run AutoSKP again when ready. Previously saved rows will be skipped.")
+                print("Run Auto again when ready. Previously saved rows will be skipped.")
                 break
         else:
             print(f"\nComplete: {tersimpan} rows saved.")

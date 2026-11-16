@@ -1,7 +1,7 @@
 import os
 from PyInstaller.building.build_main import Analysis, PYZ, EXE
 
-app_source = os.environ.get("SKP_APP_SOURCE", "dist/SKP-Otomatis.exe")
+app_source = os.environ.get("SKP_APP_SOURCE", "dist/Auto.exe")
 
 a = Analysis(
     ["setup_app.py"],
@@ -23,12 +23,13 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="SKP-Otomatis-Setup",
+    name="Auto-Setup",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
     console=False,
+    icon="webui/assets/auto.ico",
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,

@@ -1,8 +1,8 @@
-#define MyAppName "SKP Otomatis"
+#define MyAppName "Auto"
 #define MyAppVersion "3.0"
-#define MyAppExe "SKP-Otomatis.exe"
+#define MyAppExe "Auto.exe"
 #ifndef MyAppSource
-#define MyAppSource "dist\SKP-Otomatis.exe"
+#define MyAppSource "dist\Auto.exe"
 #endif
 #ifndef MyAppOutputDir
 #define MyAppOutputDir "dist\installer"
@@ -13,16 +13,17 @@ AppId={{6F3B8E52-2A41-4C7D-9B1E-5D0C7A94E3F1}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
-DefaultDirName={autopf}\SKP-Otomatis
+DefaultDirName={autopf}\Auto
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog
 OutputDir={#MyAppOutputDir}
-OutputBaseFilename=SKP-Otomatis-Setup
+OutputBaseFilename=Auto-Setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=webui\assets\auto.ico
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\{#MyAppExe}

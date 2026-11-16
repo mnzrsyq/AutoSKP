@@ -189,6 +189,11 @@ class Handler(BaseHTTPRequestHandler):
             path = os.path.join(base, "webui", "assets", "auto-logo.png")
             with open(path, "rb") as f:
                 self.reply(f.read(), content_type="image/png")
+        elif route == "/assets/auto.ico":
+            base = getattr(sys, "_MEIPASS", os.path.dirname(__file__))
+            path = os.path.join(base, "webui", "assets", "auto.ico")
+            with open(path, "rb") as f:
+                self.reply(f.read(), content_type="image/vnd.microsoft.icon")
         elif route == "/api/state":
             with LOCK:
                 self.reply({"running": STATE["running"], "logs": STATE["logs"]})
