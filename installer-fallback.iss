@@ -1,5 +1,5 @@
 #define MyAppName "Auto"
-#define MyAppVersion "3.0"
+#define MyAppVersion "2.0.1"
 #define MyAppExe "Auto.exe"
 #ifndef MyAppSource
 #define MyAppSource "dist\Auto.exe"

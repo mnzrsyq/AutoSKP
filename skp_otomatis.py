@@ -22,7 +22,7 @@ FORM = "#formIn_284"               # id form di popup
 # ========================
 
 
-VERSI = "2.0.0"
+VERSI = "2.0.1"
 SUMBER = None
 GUI_MODE = False
 
@@ -66,7 +66,7 @@ def buat_parser():
     )
     mode.add_argument(
         "--simpan", action="store_true",
-        help="benar-benar menyimpan ke E-Kinerja (tanpa opsi ini = mode uji)",
+        help="benar-benar menyimpan ke Auto (tanpa opsi ini = mode uji)",
     )
     p.add_argument(
         "--sheet", metavar="NAMA",
@@ -128,6 +128,15 @@ K_JUMLAH = "Jumlah"
 K_MULAI = "Jam Mulai"
 K_SELESAI = "Jam Selesai"
 K_BIAYA = "Biaya"                  # opsional
+
+def kelompok_format(jenis):
+    """Klasifikasikan jenis kegiatan meski sel memuat keterangan tambahan."""
+    teks = re.sub(r"\s+", " ", str(jenis)).strip().casefold()
+    if teks.startswith(("tugas pokok", "tugas tambahan")):
+        return "lengkap"
+    if teks.startswith(("dinas luar", "bebas piket")):
+        return "ringkas"
+    return "tidak dikenal"
 
 
 # ---------------------------------------------------------------- Excel
@@ -272,16 +281,20 @@ def periksa(df, selesai):
 
         if not uraian:
             kurang.append(K_URAIAN)
-        if jenis == "Tugas Pokok" and not rencana:
+        kelompok = kelompok_format(jenis)
+        if kelompok == "lengkap" and not rencana:
             kurang.append(K_RENCANA)
+        elif kelompok == "tidak dikenal":
+            kurang.append(K_JENIS)
         if not output:
             kurang.append(K_OUTPUT)
         if not jumlah:
             kurang.append(K_JUMLAH)
-        if not jam_mulai:
-            kurang.append(K_MULAI)
-        if not jam_selesai:
-            kurang.append(K_SELESAI)
+        if kelompok == "lengkap":
+            if not jam_mulai:
+                kurang.append(K_MULAI)
+            if not jam_selesai:
+                kurang.append(K_SELESAI)
 
         if kurang:
             tgl_teks = "?" if pd.isna(tgl) else tgl.strftime("%d/%m/%Y")
@@ -521,7 +534,7 @@ def jalankan_gui():
             messagebox.showerror("Batas tidak valid", "Batas harus berupa angka 1 atau lebih.")
             return
         mode = mode_var.get()
-        if mode == "simpan" and not messagebox.askyesno("Konfirmasi simpan", "Data kegiatan yang siap akan disimpan ke E-Kinerja. Lanjutkan?"):
+        if mode == "simpan" and not messagebox.askyesno("Konfirmasi simpan", "Data kegiatan yang siap akan disimpan ke Auto. Lanjutkan?"):
             return
         sheet = sheet_var.get().strip()
         config.update({"jenis": source_var.get(), "sumber": source, "sheet": sheet, "mode": mode, "batas": limit})
@@ -688,7 +701,8 @@ def isi_form(page, b):
     isi_tanggal(page, b["y"], b["m"], b["d"])
     page.select_option("#jenis", label=b["jenis"], force=True)
     page.wait_for_load_state("networkidle")
-    page.wait_for_timeout(1500)   # beri waktu dropdown rencana aksi dimuat
+    if b["rencana"]:
+        page.wait_for_timeout(1500)   # beri waktu dropdown rencana aksi dimuat
 
     # 3. rencana aksi, uraian, output, jumlah
     pilih_rencana(page, b["rencana"])
@@ -699,7 +713,8 @@ def isi_form(page, b):
     # 4. waktu mulai & selesai
     isi_jam(page, "#jam_awal", b["jam_mulai"])
     isi_jam(page, "#jam_akhir", b["jam_selesai"])
-    page.evaluate("typeof getSelisih === 'function' && getSelisih()")
+    if b["jam_mulai"] or b["jam_selesai"]:
+        page.evaluate("typeof getSelisih === 'function' && getSelisih()")
 
     # 5. biaya (kalau ada)
     if b["biaya"] != "":
@@ -769,7 +784,7 @@ def main():
     if SIMPAN and not ARGS.run:
         jumlah_rencana = min(len(siap), BATAS) if BATAS else len(siap)
         input(
-            f"\nAbout to submit {jumlah_rencana} rows to E-Kinerja. "
+            f"\nAbout to submit {jumlah_rencana} rows to Auto. "
             "Press Enter to continue (Ctrl+C to cancel)... "
         )
 
