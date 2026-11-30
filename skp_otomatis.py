@@ -334,6 +334,30 @@ def tampilkan_ringkasan(nama_file, sheet, semua_sheet, df, siap, belum_lengkap, 
     print()
 
 
+def detail_status(row, no, status, kurang=None):
+    tgl = pd.to_datetime(ambil(row, K_TANGGAL), dayfirst=True, errors="coerce")
+    try:
+        jam_mulai = format_jam(ambil(row, K_MULAI))
+    except ValueError:
+        jam_mulai = ""
+    try:
+        jam_selesai = format_jam(ambil(row, K_SELESAI))
+    except ValueError:
+        jam_selesai = ""
+    return {
+        "no": no,
+        "tanggal": "" if pd.isna(tgl) else tgl.strftime("%d/%m/%Y"),
+        "jenis": str(ambil(row, K_JENIS) or "Tugas Pokok").strip(),
+        "uraian": str(ambil(row, K_URAIAN)).strip(),
+        "output": str(ambil(row, K_OUTPUT)).strip(),
+        "jumlah": format_angka(ambil(row, K_JUMLAH)),
+        "jam_mulai": jam_mulai,
+        "jam_selesai": jam_selesai,
+        "kurang": kurang or [],
+        "status": status,
+    }
+
+
 # ---------------------------------------------------------------- Desktop app
 
 def jalankan_gui():
@@ -766,8 +790,16 @@ def main():
         dipilih = {int(x) for x in ARGS.rows.split(",") if x.strip()}
         siap = [baris for baris in siap if baris["no"] in dipilih]
     if ARGS.preview_json:
-        print(json.dumps({"source": nama_file, "sheet": sheet, "total": len(df), "ready": siap,
-                          "incomplete": len(belum_lengkap), "future": len(nanti), "done": sorted(sudah)},
+        incomplete_detail = [
+            detail_status(df.iloc[no - 2], no, "Incomplete", kurang)
+            for no, _, kurang in belum_lengkap
+        ]
+        future_detail = [detail_status(df.iloc[no - 2], no, "Future date") for no in nanti]
+        done_detail = [detail_status(df.iloc[no - 2], no, "Already recorded") for no in sorted(sudah)]
+        ready_detail = [dict(row, status="Ready to process", tanggal=f"{row['d']:02d}/{row['m']:02d}/{row['y']}") for row in siap]
+        print(json.dumps({"source": nama_file, "sheet": sheet, "total": len(df),
+                          "ready": ready_detail, "incomplete": incomplete_detail,
+                          "future": future_detail, "done": done_detail},
                          ensure_ascii=False, default=str))
         return
     tampilkan_ringkasan(nama_file, sheet, semua_sheet, df, siap, belum_lengkap, nanti, sudah)
